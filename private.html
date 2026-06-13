@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Feedback | Banh Mi and Beyond</title>
+<meta name="description" content="Share your feedback with Banh Mi and Beyond. We read every message and use it to do better." />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .fb-wrap { min-height: 100svh; display: grid; place-items: center; background: var(--dark); padding: 110px 20px 60px; }
+  .fb-card { background: var(--card); border-radius: 26px; max-width: 580px; width: 100%; padding: clamp(30px,5vw,52px); box-shadow: var(--shadow); }
+  .fb-card .mark-big { width: 56px; height: 56px; border-radius: 15px; background: var(--accent); color: #fff; display: grid; place-items: center; font-family: "Unbounded",sans-serif; font-weight: 700; font-size: 1.4rem; margin-bottom: 22px; }
+  .fb-card h1 { font-size: clamp(1.5rem, 4.5vw, 2.1rem); margin-bottom: 10px; }
+  .fb-card .lede { color: var(--ink-soft); margin-bottom: 26px; }
+  .rating-show { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+  .rating-show .rs-stars { color: var(--accent); font-size: 1.5rem; letter-spacing: 3px; }
+  .rating-show span { font-size: .9rem; color: var(--ink-faint); }
+  .success { display: none; text-align: center; padding: 20px 0; }
+  .success.show { display: block; }
+  .success .tick { width: 70px; height: 70px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin: 0 auto 20px; }
+  .success .tick svg { width: 36px; height: 36px; }
+  .success h2 { font-family: "Unbounded",sans-serif; font-size: 1.5rem; margin-bottom: 10px; }
+  .success p { color: var(--ink-soft); margin-bottom: 24px; }
+  .form-live.hide { display: none; }
+  .back { margin-top: 22px; display: inline-block; font-size: .9rem; color: var(--ink-faint); }
+  .back:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="fb-wrap">
+  <div class="fb-card">
+    <div class="form-live" id="formLive">
+      <div class="mark-big">B</div>
+      <h1>Thanks for the honesty</h1>
+      <p class="lede">We'd genuinely like to put this right. Tell us what happened and we'll take it on board.</p>
+      <div class="rating-show">
+        <span class="rs-stars" id="rsStars">★★★</span>
+        <span id="rsLabel">Your rating</span>
+      </div>
+      <form id="fbForm" action="https://formsubmit.co/banhmiandbeyond@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Private feedback — Banh Mi and Beyond" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="rating" id="ratingField" value="" />
+        <div class="row2">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@email.com" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="feedback">What could we have done better?</label>
+          <textarea id="feedback" name="feedback" placeholder="Tell us what happened — the food, the wait, the service — anything." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send feedback</button>
+      </form>
+      <a href="index.html" class="back">← Back to home</a>
+    </div>
+
+    <div class="success" id="success">
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h2>Thank you</h2>
+      <p>We've got your feedback and we'll use it to do better. We really appreciate you taking the time.</p>
+      <a href="index.html" class="btn btn-primary" style="justify-content:center;">Back to home</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Pre-fill rating from URL
+  var params = new URLSearchParams(window.location.search);
+  var rating = parseInt(params.get("rating"), 10);
+  if (!rating || rating < 1 || rating > 5) rating = 3;
+  document.getElementById("rsStars").textContent = "★★★★★".slice(0, rating) + "☆☆☆☆☆".slice(0, 5 - rating);
+  document.getElementById("ratingField").value = rating;
+  document.getElementById("rsLabel").textContent = rating + " of 5 stars";
+
+  // AJAX submit so we can show an inline success state (no reCAPTCHA)
+  var form = document.getElementById("fbForm");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var data = new FormData(form);
+    fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
+      .then(function () { showDone(); })
+      .catch(function () { showDone(); });
+  });
+  function showDone() {
+    document.getElementById("formLive").classList.add("hide");
+    document.getElementById("success").classList.add("show");
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leave a Review | Banh Mi and Beyond</title>
+<meta name="description" content="Tell us how we did at Banh Mi and Beyond, Christchurch. Your feedback helps us keep the food fresh and the service quick." />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .review-wrap { min-height: 100svh; display: grid; place-items: center; background: var(--dark); padding: 110px 20px 60px; }
+  .review-card {
+    background: var(--card); border-radius: 26px; max-width: 560px; width: 100%;
+    padding: clamp(32px, 5vw, 56px); text-align: center; box-shadow: var(--shadow);
+  }
+  .review-card .mark-big {
+    width: 60px; height: 60px; border-radius: 16px; background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-family: "Unbounded",sans-serif; font-weight: 700;
+    font-size: 1.5rem; margin: 0 auto 22px;
+  }
+  .review-card h1 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); margin-bottom: 12px; }
+  .review-card p.lede { color: var(--ink-soft); margin-bottom: 30px; }
+  .stars-pick { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
+  .stars-pick button {
+    background: none; border: 0; cursor: pointer; font-size: clamp(2.4rem, 9vw, 3.4rem);
+    color: #e7dbc8; line-height: 1; transition: transform .18s var(--ease), color .18s;
+    padding: 4px;
+  }
+  .stars-pick button:hover { transform: translateY(-5px) scale(1.12); }
+  .stars-pick.hot button { color: var(--accent); }
+  .stars-pick button.dim { color: #e7dbc8 !important; }
+  .pick-hint { font-size: .9rem; color: var(--ink-faint); min-height: 22px; margin-bottom: 26px; }
+  .review-card .back { margin-top: 26px; display: inline-block; font-size: .9rem; color: var(--ink-faint); }
+  .review-card .back:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="review-wrap">
+  <div class="review-card">
+    <div class="mark-big">B</div>
+    <h1>How was your visit?</h1>
+    <p class="lede">Your feedback helps us keep the food fresh and the service quick. Tap a star to get started.</p>
+    <div class="stars-pick" id="stars">
+      <button data-r="1" aria-label="1 star">★</button>
+      <button data-r="2" aria-label="2 stars">★</button>
+      <button data-r="3" aria-label="3 stars">★</button>
+      <button data-r="4" aria-label="4 stars">★</button>
+      <button data-r="5" aria-label="5 stars">★</button>
+    </div>
+    <p class="pick-hint" id="hint">Tap to rate from 1 to 5 stars</p>
+    <a href="index.html" class="back">← Back to home</a>
+  </div>
+</div>
+
+<script>
+  // Set this to the real Google review link when available.
+  var GOOGLE_REVIEW_URL = "https://g.page/r/PLACEHOLDER";
+  var stars = document.querySelectorAll("#stars button");
+  var hint = document.getElementById("hint");
+  var wrap = document.getElementById("stars");
+
+  function paint(n) {
+    stars.forEach(function (s, i) { s.classList.toggle("dim", i >= n); });
+    wrap.classList.add("hot");
+  }
+  stars.forEach(function (btn) {
+    var r = parseInt(btn.dataset.r, 10);
+    btn.addEventListener("mouseenter", function () {
+      paint(r);
+      hint.textContent = r >= 4 ? "Great — we'd love a public review!" : "Thanks — tell us how we can do better.";
+    });
+    btn.addEventListener("click", function () {
+      if (r >= 4) { window.location.href = GOOGLE_REVIEW_URL; }
+      else { window.location.href = "private.html?rating=" + r; }
+    });
+  });
+  wrap.addEventListener("mouseleave", function () {
+    stars.forEach(function (s) { s.classList.remove("dim"); });
+    wrap.classList.remove("hot");
+    hint.textContent = "Tap to rate from 1 to 5 stars";
+  });
+</script>
+</body>
+</html>
